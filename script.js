@@ -193,4 +193,26 @@
   connectionStatus.textContent = "Interface ready";
 
   console.log("ASTRA LUMEN INITIALIZED");
+  // REGISTER ASTRA LUMEN SERVICE WORKER
+
+if ("serviceWorker" in navigator) {
+
+  window.addEventListener("load", async () => {
+
+    try {
+      const registration =
+        await navigator.serviceWorker.register("./sw.js");
+
+      console.log("Astra Lumen PWA registered!");
+
+      connectionStatus.textContent = "App ready";
+
+    } catch (error) {
+      console.error("Service worker error:", error);
+    }
+
+  });
+
+}
 })();
+
