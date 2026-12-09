@@ -1,0 +1,196 @@
+
+(() => {
+  "use strict";
+
+  const $ = (selector) => document.querySelector(selector);
+
+  const notificationList = $("#notificationList");
+  const notificationCount = $("#notificationCount");
+  const assistantMessage = $("#assistantMessage");
+  const connectionStatus = $("#connectionStatus");
+
+  let notifications = [];
+
+  // ASTRA LUMEN SPEECH
+  function astraSpeak(message) {
+    if (!("speechSynthesis" in window)) return;
+
+    speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.rate = 0.95;
+    speech.pitch = 1.1;
+    speech.volume = 1;
+
+    speechSynthesis.speak(speech);
+  }
+
+  // ASTRA LUMEN NOTIFICATION DISPLAY
+  function addNotification(type, sender, message) {
+
+    const notification = {
+      type,
+      sender,
+      message,
+      time: new Date().toLocaleTimeString()
+    };
+
+    notifications.unshift(notification);
+
+    notificationCount.textContent = notifications.length;
+
+    renderNotifications();
+
+    const announcement =
+      `${sender} sent you a ${type}. ${message}`;
+
+    assistantMessage.textContent = announcement;
+
+    astraSpeak(announcement);
+
+    // Browser notification
+    if ("Notification" in window &&
+        Notification.permission === "granted") {
+
+      new Notification("Astra Lumen ✧", {
+        body: announcement,
+        icon: "icon.png"
+      });
+    }
+  }
+
+  // DISPLAY NOTIFICATIONS
+  function renderNotifications() {
+
+    notificationList.innerHTML = "";
+
+    if (!notifications.length) {
+      notificationList.innerHTML = `
+        <div class="empty-state">
+          <span>✧</span>
+          <p>Your universe is peaceful.</p>
+          <small>New messages and calls will appear here.</small>
+        </div>
+      `;
+      return;
+    }
+
+    notifications.forEach(item => {
+
+      const element = document.createElement("div");
+
+      element.className = "notification-item";
+
+      const title = document.createElement("strong");
+      title.textContent = `${item.type} · ${item.sender}`;
+
+      const message = document.createElement("p");
+      message.textContent = item.message;
+
+      const time = document.createElement("small");
+      time.textContent = item.time;
+
+      element.append(title, message, time);
+
+      notificationList.appendChild(element);
+    });
+  }
+
+  // REQUEST NOTIFICATION PERMISSION
+  $("#enableNotifications").addEventListener("click", async () => {
+
+    if (!("Notification" in window)) {
+      assistantMessage.textContent =
+        "Your browser does not support browser notifications.";
+      return;
+    }
+
+    const permission = await Notification.requestPermission();
+
+    if (permission === "granted") {
+      assistantMessage.textContent =
+        "Notifications activated. I'll keep you updated.";
+
+      astraSpeak("Notifications activated. I'm ready.");
+    } else {
+      assistantMessage.textContent =
+        "Notifications are not enabled. You can change this in browser settings.";
+    }
+  });
+
+  // FEATURE PANELS
+  const panel = $("#communicationPanel");
+  const panelTitle = $("#panelTitle");
+  const panelContent = $("#panelContent");
+
+  const featureContent = {
+
+    messages: {
+      title: "Private Messages",
+      description: "Your private conversation will appear here."
+    },
+
+    calls: {
+      title: "Our Calls",
+      description: "Audio and video calling will be connected here."
+    },
+
+    requests: {
+      title: "Call Requests",
+      description: "Send and receive requests to talk."
+    },
+
+    lullabies: {
+      title: "Our Lullabies",
+      description: "Your shared music and lullaby player."
+    },
+
+    voice: {
+      title: "Voice Messages",
+      description: "Record and share your voice."
+    },
+
+    moments: {
+      title: "Our Moments",
+      description: "Your favourite memories together."
+    }
+
+  };
+
+  document.querySelectorAll("[data-action]").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const action = button.dataset.action;
+      const feature = featureContent[action];
+
+      panelTitle.textContent = feature.title;
+      panelContent.textContent = feature.description;
+
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    });
+
+  });
+
+  $("#closePanel").addEventListener("click", () => {
+    panelContent.textContent = "Select a feature above to get started.";
+    panelTitle.textContent = "Communication";
+  });
+
+  // LOCAL TEST NOTIFICATION
+  // This is only for testing Astra's display and voice.
+  window.testAstraNotification = () => {
+    addNotification(
+      "Message",
+      "Your partner",
+      "Hello! I was thinking about you. 💙"
+    );
+  };
+
+  connectionStatus.textContent = "Interface ready";
+
+  console.log("ASTRA LUMEN INITIALIZED");
+})();
