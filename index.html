@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#031321">
+
+  <title>Astra Lumen | Our Private Universe</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js">
+  </script>
+</head>
+
+<body>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-icon">✧</span>
+      <div>
+        <h2>ASTRA LUMEN</h2>
+        <small>OUR PRIVATE UNIVERSE</small>
+      </div>
+    </div>
+
+    <div class="connection">
+      <span class="online-dot"></span>
+      <span id="connectionStatus">Connecting...</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <section class="hero glass">
+
+      <div class="hero-heading">
+        <span class="eyebrow">YOUR PERSONAL COMPANION</span>
+        <h1>Welcome to <span>Our Universe</span></h1>
+        <p>A little space for two hearts.</p>
+      </div>
+
+      <div class="lumen-stage">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+
+        <!-- YOUR 3D LUMEN MODEL -->
+        <model-viewer
+          id="lumenModel"
+          src="lumen.glb"
+          alt="Astra Lumen 3D assistant"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1000"
+          rotation-per-second="15deg"
+          environment-image="neutral"
+          exposure="1.2"
+          shadow-intensity="0.5"
+          interaction-prompt="none">
+        </model-viewer>
+
+        <div class="lumen-label">
+          <span class="online-dot"></span>
+          ASTRA LUMEN
+        </div>
+
+      </div>
+
+      <div class="assistant-message" id="assistantMessage">
+        Hello! I'm Astra Lumen. I'll keep you updated
+        whenever something happens in your universe.
+      </div>
+
+      <button class="primary-button" id="enableNotifications">
+        ✧ Activate Notifications
+      </button>
+
+    </section>
+
+    <section class="notification-section glass">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">STAY CONNECTED</span>
+          <h2>Your Notifications</h2>
+        </div>
+        <span class="notification-count" id="notificationCount">0</span>
+      </div>
+
+      <div id="notificationList" class="notification-list">
+        <div class="empty-state">
+          <span>✧</span>
+          <p>Your universe is peaceful.</p>
+          <small>New messages and calls will appear here.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+
+      <button class="feature-card glass" data-action="messages">
+        <span class="feature-icon">✉</span>
+        <strong>Messages</strong>
+        <small>Talk to each other</small>
+      </button>
+
+      <button class="feature-card glass" data-action="calls">
+        <span class="feature-icon">☎</span>
+        <strong>Calls</strong>
+        <small>Hear each other's voices</small>
+      </button>
+
+      <button class="feature-card glass" data-action="requests">
+        <span class="feature-icon">♡</span>
+        <strong>Call Requests</strong>
+        <small>Request some time together</small>
+      </button>
+
+      <button class="feature-card glass" data-action="lullabies">
+        <span class="feature-icon">♫</span>
+        <strong>Lullabies</strong>
+        <small>Listen together</small>
+      </button>
+
+      <button class="feature-card glass" data-action="voice">
+        <span class="feature-icon">🎙</span>
+        <strong>Voice Messages</strong>
+        <small>Send your voice</small>
+      </button>
+
+      <button class="feature-card glass" data-action="moments">
+        <span class="feature-icon">♥</span>
+        <strong>Our Moments</strong>
+        <small>Keep special memories</small>
+      </button>
+
+    </section>
+
+    <section class="communication-panel glass" id="communicationPanel">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">OUR LITTLE SPACE</span>
+          <h2 id="panelTitle">Communication</h2>
+        </div>
+        <button id="closePanel" class="close-button">×</button>
+      </div>
+
+      <div id="panelContent">
+        <p>Select a feature above to get started.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>ASTRA LUMEN <span>✧</span> MADE FOR TWO</p>
+    <small>Your private universe.</small>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
