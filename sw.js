@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "astra-lumen-v1";
+const CACHE_NAME = "astra-lumen-v2";
 
 const APP_FILES = [
   "./",
