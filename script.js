@@ -243,6 +243,26 @@ const supabaseClient = window.supabase.createClient(
       connectionStatus.textContent = "Sign in required";
     }
   }
+  function showApp(isLoggedIn) {
+    authSection.classList.toggle("hidden", isLoggedIn);
+
+    document.querySelectorAll(
+        ".main-container > :not(#authSection)"
+    ).forEach(section => {
+        section.classList.toggle("hidden", !isLoggedIn);
+    });
+
+    if (isLoggedIn) {
+        connectionStatus.textContent = "Universe connected";
+    } else {
+        connectionStatus.textContent = "Sign in required";
+    }
+}
+
+// PASTE SIGN OUT CODE HERE
+
+// CREATE ACCOUNT
+registerForm.addEventListener("submit", async (event) => {
 
   // CREATE ACCOUNT
   registerForm.addEventListener("submit", async (event) => {
