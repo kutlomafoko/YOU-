@@ -47,6 +47,72 @@
   </header>
 
   <main class="main-container">
+    
+<section class="auth-section glass" id="authSection">
+
+  <div class="auth-decoration">✧</div>
+
+  <span class="eyebrow">A PRIVATE SPACE FOR TWO</span>
+
+  <h1>Welcome to <span>ASTRA LUMEN</span></h1>
+
+  <p class="auth-subtitle">
+    A universe made for you and Skets.
+    Sign in to enter your little world.
+  </p>
+
+  <div class="auth-tabs">
+    <button type="button" class="auth-tab active"
+      id="showLogin">SIGN IN</button>
+
+    <button type="button" class="auth-tab"
+      id="showRegister">CREATE ACCOUNT</button>
+  </div>
+
+  <form id="loginForm" class="auth-form">
+
+    <label for="loginEmail">Email address</label>
+    <input id="loginEmail" type="email"
+      placeholder="Enter your email" required>
+
+    <label for="loginPassword">Password</label>
+    <input id="loginPassword" type="password"
+      placeholder="Enter your password" required>
+
+    <button class="primary-button" type="submit">
+      ENTER OUR UNIVERSE ✧
+    </button>
+
+  </form>
+
+  <form id="registerForm" class="auth-form hidden">
+
+    <label for="registerName">Your name</label>
+    <input id="registerName" type="text"
+      placeholder="Enter your name" required>
+
+    <label for="registerEmail">Email address</label>
+    <input id="registerEmail" type="email"
+      placeholder="Enter your email" required>
+
+    <label for="registerPassword">Create password</label>
+    <input id="registerPassword" type="password"
+      minlength="8" placeholder="At least 8 characters" required>
+
+    <button class="primary-button" type="submit">
+      CREATE MY ACCOUNT ✧
+    </button>
+
+  </form>
+
+  <p id="authMessage" role="status"></p>
+
+  <div class="auth-footer">
+    <span>✧</span> YOU & SKETS <span>✧</span>
+  </div>
+
+</section>
+
 
     <section class="hero glass">
 
