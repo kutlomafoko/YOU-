@@ -216,6 +216,7 @@ const supabaseClient = window.supabase.createClient(
 
   // SWITCH BETWEEN LOGIN AND REGISTRATION
   function showAuthTab(tab) {
+    document.body.classList.toggle("app-unlocked", isLoggedIn);
     const registering = tab === "register";
 
     loginForm.classList.toggle("hidden", registering);
