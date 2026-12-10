@@ -520,3 +520,7 @@ footer small {
     margin: 20px auto;
   }
 }
+body:not(.app-unlocked) .main-container > section:not(#authSection),
+body:not(.app-unlocked) footer {
+    display: none !important;
+}
