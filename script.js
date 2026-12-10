@@ -202,7 +202,141 @@ const supabaseClient = window.supabase.createClient(
 
   connectionStatus.textContent = "Interface ready";
 
+  // =====================================
+  // ASTRA LUMEN ACCOUNT SYSTEM
+  // =====================================
+
+  const authSection = $("#authSection");
+  const loginForm = $("#loginForm");
+  const registerForm = $("#registerForm");
+  const loginTab = $("#showLogin");
+  const registerTab = $("#showRegister");
+  const authMessage = $("#authMessage");
+
+  function showAuthTab(tab) {
+    const registering = tab === "register";
+
+    loginForm.classList.toggle("hidden", registering);
+    registerForm.classList.toggle("hidden", !registering);
+
+    loginTab.classList.toggle("active", !registering);
+    registerTab.classList.toggle("active", registering);
+
+    authMessage.textContent = "";
+  }
+
+  loginTab.addEventListener("click", () => showAuthTab("login"));
+  registerTab.addEventListener("click", () => showAuthTab("register"));
+
+  function showApp(isLoggedIn) {
+    authSection.classList.toggle("hidden", isLoggedIn);
+
+    document.querySelectorAll(
+      ".main-container > :not(#authSection)"
+    ).forEach(section => {
+      section.classList.toggle("hidden", !isLoggedIn);
+    });
+
+    if (isLoggedIn) {
+      connectionStatus.textContent = "Universe connected";
+    } else {
+      connectionStatus.textContent = "Sign in required";
+    }
+  }
+
+  // CREATE ACCOUNT
+  registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = $("#registerName").value.trim();
+    const email = $("#registerEmail").value.trim();
+    const password = $("#registerPassword").value;
+
+    authMessage.textContent = "Creating your account...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          display_name: name
+        }
+      }
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
+    }
+
+    if (data.session) {
+      authMessage.textContent = "Welcome to your universe! 💙";
+      showApp(true);
+      assistantMessage.textContent =
+        `Welcome ${name}! Your universe with Skets is ready.`;
+      astraSpeak(`Welcome ${name}. Your universe with Skets is ready.`);
+    } else {
+      authMessage.textContent =
+        "Account created! Check your email for the confirmation link, then sign in.";
+    }
+  });
+
+  // SIGN IN
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = $("#loginEmail").value.trim();
+    const password = $("#loginPassword").value;
+
+    authMessage.textContent = "Entering your universe...";
+
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
+    }
+
+    const name =
+      data.user.user_metadata?.display_name || "Welcome";
+
+    showApp(true);
+
+    assistantMessage.textContent =
+      `${name}, welcome back! Your universe with Skets is ready.`;
+
+    astraSpeak(
+      `${name}, welcome back. Your universe with Skets is ready.`
+    );
+  });
+
+  // RESTORE EXISTING LOGIN SESSION
+  async function checkExistingSession() {
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) {
+      console.error("Session error:", error.message);
+      showApp(false);
+      return;
+    }
+
+    showApp(Boolean(data.session));
+  }
+
+  checkExistingSession();
+
+  // HANDLE SIGN OUT FROM SUPABASE SESSION CHANGES
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    showApp(Boolean(session));
+  });
+
   console.log("ASTRA LUMEN INITIALIZED");
+  
   // REGISTER ASTRA LUMEN SERVICE WORKER
 
 if ("serviceWorker" in navigator) {
