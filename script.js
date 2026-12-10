@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   
-const SUPABASE_URL = "https://xywlgnpgmzjqjzjojltv.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://xywlgnpgmzjqjzjojltv.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KXXQRwW2Z4vzu73pljXBYg_92w2sQpf";
 
