@@ -314,46 +314,120 @@ registerForm.addEventListener("submit", async (event) => {
       await supabaseClient.auth.signInWithPassword({
         email,
         password
-      });
+
+function showApp(isLoggedIn) {
+    authSection.classList.toggle("hidden", isLoggedIn);
+
+    document.querySelectorAll(
+        ".main-container > :not(#authSection)"
+    ).forEach(section => {
+        section.classList.toggle("hidden", !isLoggedIn);
+    });
+
+    connectionStatus.textContent = isLoggedIn
+        ? "Universe connected"
+        : "Sign in required";
+}
+
+// SIGN OUT
+const signOutButton = $("#signOutButton");
+
+if (signOutButton) {
+    signOutButton.addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+
+        if (error) {
+            authMessage.textContent = error.message;
+            return;
+        }
+
+        showAuthTab("login");
+        showApp(false);
+        authMessage.textContent = "You have signed out.";
+    });
+}
+
+// CREATE ACCOUNT
+registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = $("#registerName").value.trim();
+    const email = $("#registerEmail").value.trim();
+    const password = $("#registerPassword").value;
+
+    authMessage.textContent = "Creating your account...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { display_name: name }
+        }
+    });
 
     if (error) {
-      authMessage.textContent = error.message;
-      return;
+        authMessage.textContent = error.message;
+        return;
     }
 
-    const name =
-      data.user.user_metadata?.display_name || "Welcome";
+    if (data.session) {
+        showApp(true);
+        assistantMessage.textContent =
+            `Welcome ${name}! Your universe with Skets is ready.`;
+        astraSpeak(`Welcome ${name}. Your universe with Skets is ready.`);
+    } else {
+        authMessage.textContent =
+            "Account created! Check your email for confirmation, then sign in.";
+    }
+});
 
-    showApp(true);
+// SIGN IN
+loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-    assistantMessage.textContent =
-      `${name}, welcome back! Your universe with Skets is ready.`;
+    const email = $("#loginEmail").value.trim();
+    const password = $("#loginPassword").value;
 
-    astraSpeak(
-      `${name}, welcome back. Your universe with Skets is ready.`
-    );
-  });
+    authMessage.textContent = "Entering your universe...";
 
-  // RESTORE EXISTING LOGIN SESSION
-  async function checkExistingSession() {
     const { data, error } =
-      await supabaseClient.auth.getSession();
+        await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
 
     if (error) {
-      console.error("Session error:", error.message);
-      showApp(false);
-      return;
+        authMessage.textContent = error.message;
+        return;
+    }
+
+    const name = data.user.user_metadata?.display_name || "Welcome";
+
+    showApp(true);
+    assistantMessage.textContent =
+        `${name}, welcome back! Your universe with Skets is ready.`;
+
+    astraSpeak(`${name}, welcome back. Your universe with Skets is ready.`);
+});
+
+// RESTORE EXISTING SESSION
+async function checkExistingSession() {
+    const { data, error } = await supabaseClient.auth.getSession();
+
+    if (error) {
+        console.error("Session error:", error.message);
+        showApp(false);
+        return;
     }
 
     showApp(Boolean(data.session));
-  }
+}
 
-  checkExistingSession();
+checkExistingSession();
 
-  // HANDLE SIGN OUT FROM SUPABASE SESSION CHANGES
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
+supabaseClient.auth.onAuthStateChange((_event, session) => {
     showApp(Boolean(session));
-  });
+});
 
   console.log("ASTRA LUMEN INITIALIZED");
   
