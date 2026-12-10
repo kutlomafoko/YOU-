@@ -380,3 +380,143 @@ footer small {
     padding: 18px;
   }
 }
+
+/* =================================
+   ASTRA LUMEN - LUXURY AUTH SCREEN
+================================= */
+
+.auth-section {
+  position: relative;
+  max-width: 540px;
+  margin: 35px auto;
+  padding: 35px 25px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid rgba(83, 234, 255, 0.3);
+  box-shadow:
+    0 0 35px rgba(39, 139, 255, 0.12),
+    inset 0 0 30px rgba(83, 234, 255, 0.04);
+}
+
+.auth-decoration {
+  font-size: 55px;
+  color: #53eaff;
+  text-shadow: 0 0 25px #278bff;
+  animation: authFloat 3s ease-in-out infinite;
+}
+
+.auth-section h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(23px, 5vw, 34px);
+  margin: 15px 0;
+}
+
+.auth-section h1 span {
+  color: #53eaff;
+  text-shadow: 0 0 18px rgba(83, 234, 255, 0.6);
+}
+
+.auth-subtitle {
+  color: #a9c8dc;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.auth-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 6px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  background: rgba(3, 19, 33, 0.8);
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 13px 8px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: #9bb8ce;
+  font-family: Orbitron, sans-serif;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  color: #031321;
+  background: linear-gradient(120deg, #53eaff, #278bff);
+  box-shadow: 0 0 20px rgba(83, 234, 255, 0.3);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.auth-form label {
+  color: #a9d9ed;
+  font-size: 13px;
+}
+
+.auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(83, 234, 255, 0.25);
+  background: rgba(3, 19, 33, 0.8);
+  color: white;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.auth-form input:focus {
+  border-color: #53eaff;
+  box-shadow: 0 0 15px rgba(83, 234, 255, 0.2);
+}
+
+.auth-form .primary-button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#authMessage {
+  color: #53eaff;
+  font-size: 13px;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+
+.auth-footer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+  color: #8eb9d1;
+  font-family: Orbitron, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.auth-footer span {
+  color: #53eaff;
+}
+
+@keyframes authFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@media (max-width: 480px) {
+  .auth-section {
+    padding: 28px 18px;
+    margin: 20px auto;
+  }
+}
