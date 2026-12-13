@@ -215,18 +215,19 @@ const supabaseClient = window.supabase.createClient(
   const authMessage = $("#authMessage");
 
   // SWITCH BETWEEN LOGIN AND REGISTRATION
-  function showAuthTab(tab) {
-    document.body.classList.toggle("app-unlocked", isLoggedIn);
-    const registering = tab === "register";
+  
+function showAuthTab(tab) {
+  const registering = tab === "register";
 
-    loginForm.classList.toggle("hidden", registering);
-    registerForm.classList.toggle("hidden", !registering);
+  loginForm.classList.toggle("hidden", registering);
+  registerForm.classList.toggle("hidden", !registering);
 
-    loginTab.classList.toggle("active", !registering);
-    registerTab.classList.toggle("active", registering);
+  loginTab.classList.toggle("active", !registering);
+  registerTab.classList.toggle("active", registering);
 
-    authMessage.textContent = "";
-  }
+  authMessage.textContent = "";
+}
+
 
   loginTab.addEventListener("click", () => showAuthTab("login"));
   registerTab.addEventListener("click", () => showAuthTab("register"));
@@ -375,7 +376,6 @@ if ("serviceWorker" in navigator) {
 
       console.log("Astra Lumen PWA registered!");
 
-      connectionStatus.textContent = "App ready";
 
     } catch (error) {
       console.error("Service worker error:", error);
