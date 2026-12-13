@@ -231,29 +231,28 @@ const supabaseClient = window.supabase.createClient(
   loginTab.addEventListener("click", () => showAuthTab("login"));
   registerTab.addEventListener("click", () => showAuthTab("register"));
 
-  // SHOW OR HIDE THE APP
   function showApp(isLoggedIn) {
+
+    // Login card: visible only when logged out
     authSection.classList.toggle("hidden", isLoggedIn);
 
-    document.querySelectorAll(".main-container > section").forEach(section => {
-      if (section.id !== "authSection") {
+    // Dashboard: visible only when logged in
+    document.querySelectorAll(
+        ".main-container > section:not(#authSection)"
+    ).forEach(section => {
         section.classList.toggle("hidden", !isLoggedIn);
-      }
     });
 
-    const footer = document.querySelector("footer");
-    if (footer) {
-      footer.classList.toggle("hidden", !isLoggedIn);
-    }
+    // Footer
+    document.querySelector("footer")?.classList.toggle(
+        "hidden", !isLoggedIn
+    );
 
-    const signOutButton = $("#signOutButton");
-    if (signOutButton) {
-      signOutButton.classList.toggle("hidden", !isLoggedIn);
-    }
+    document.body.classList.toggle("app-unlocked", isLoggedIn);
 
     connectionStatus.textContent = isLoggedIn
-      ? "Universe connected"
-      : "Sign in required";
+        ? "Universe connected"
+        : "Sign in required";
   }
 
   // SIGN OUT
